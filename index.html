@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Piece It Together - Puzzle Rentals</title>
+    <meta
+      name="description"
+      content="Rent premium jigsaw puzzles for $14 CAD/month, delivered to your door."
+    />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20260707-14" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20260707-14" />
+  </head>
+  <body>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <header class="site-header" id="siteHeader">
+      <a class="brand" href="#home" aria-label="Piece It Together home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/logo.png" alt="" />
+        </span>
+        <span>Piece It Together</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#home">Browse</a>
+        <a href="#orders">My orders</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#profile" id="accountNavLink">Profile</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="price-pill" id="subscriptionPill" href="#profile">$14 CAD/mo</a>
+        <button class="cart-button" type="button" id="openCart" aria-label="Open cart">
+          <i data-lucide="shopping-cart" aria-hidden="true"></i>
+          <span id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="app" class="app-shell"></main>
+
+    <nav class="mobile-tabbar" aria-label="Mobile navigation">
+      <a href="#home" data-tab="home">Browse</a>
+      <a href="#orders" data-tab="orders">Orders</a>
+      <a href="#leaderboard" data-tab="leaderboard">Rank</a>
+      <a href="#profile" data-tab="profile">Profile</a>
+      <button type="button" id="mobileCart">
+        <i data-lucide="shopping-cart" aria-hidden="true"></i>
+        <span>Cart</span>
+        <span id="mobileCartCount">0</span>
+      </button>
+    </nav>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Cart" aria-hidden="true">
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <div>
+            <p class="eyebrow">Puzzle cart</p>
+            <h2>Your next delivery</h2>
+          </div>
+          <button class="icon-button" type="button" id="closeCart" aria-label="Close cart">
+            <i data-lucide="x" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="drawer-footer">
+          <div class="summary-line">
+            <span id="cartItemSummary">0 puzzles selected</span>
+            <strong id="cartPointsSummary">0 pts</strong>
+          </div>
+          <div class="summary-line">
+            <span>Subscription</span>
+            <strong id="cartSubscriptionSummary">$14 CAD/mo</strong>
+          </div>
+          <div class="summary-line muted">
+            <span>Delivery</span>
+            <strong>Included</strong>
+          </div>
+          <p class="cart-access-note" id="cartAccessNote"></p>
+          <button class="primary-button full" type="button" id="checkoutButton">Checkout</button>
+        </div>
+      </div>
+    </aside>
+
+    <dialog class="checkout-modal" id="subscriptionModal">
+      <form method="dialog" class="checkout-card" id="subscriptionForm">
+        <div class="drawer-header">
+          <div>
+            <p class="eyebrow">Membership</p>
+            <h2>Start your subscription</h2>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="Close subscription">
+            <i data-lucide="x" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <label>
+          Full name
+          <input name="name" type="text" value="Cem Aydin" required />
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" value="cem@example.com" required />
+        </label>
+        <label>
+          Delivery address
+          <input name="address" type="text" value="120 Queen St W, Toronto" required />
+        </label>
+        <label>
+          Card
+          <input name="card" type="text" value="4242 4242 4242 4242" required />
+        </label>
+
+        <div class="checkout-total">
+          <span>Monthly subscription</span>
+          <strong>$14 CAD</strong>
+        </div>
+        <p class="form-note">Billed monthly. Rental orders and standard delivery are included while your subscription is active.</p>
+        <button class="primary-button full" value="default" type="submit">Start subscription</button>
+      </form>
+    </dialog>
+
+    <script src="app.js?v=20260707-14"></script>
+  </body>
+</html>
